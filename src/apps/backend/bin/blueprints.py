@@ -1,6 +1,7 @@
 import json
 import os
 from typing import Union
+from modules.comment.rest_api.comment_router import comment_bp
 
 from flask import Blueprint, send_from_directory
 from werkzeug.wrappers import Response
@@ -52,3 +53,5 @@ api_blueprint = Blueprint("api", __name__, url_prefix="/api")
 def serve_api_home() -> Response:
     message = {"msg": "Start your development..."}
     return Response(json.dumps(message), status=200)
+
+api_blueprint.register_blueprint(comment_bp)
